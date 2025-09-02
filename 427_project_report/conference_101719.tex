@@ -1,0 +1,201 @@
+\documentclass[conference]{IEEEtran}
+
+
+
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Predictive Modeling of Migraine Disorders: Evaluating the Efficacy of Machine Learning Techniques\\
+
+
+}
+
+\author{\IEEEauthorblockN{Rumman Nodi}
+\IEEEauthorblockA{\textit{dept. of Computer Science Engineering} \\
+\textit{Brac University}\\
+Dhaka, Bangladesh\\
+rumman.nodi@g.bracu.ac.bd}
+\and
+\IEEEauthorblockN{Arpita Ghosh}
+\IEEEauthorblockA{\textit{dept. of Computer Science Engineering} \\
+\textit{Brac University}\\
+Dhaka, Bangladesh\\
+arpita.ghosh@g.bracu.ac.bd}
+\and
+\IEEEauthorblockN{Umma Faria Rahman}
+\IEEEauthorblockA{\textit{dept. of Computer Science Engineering} \\
+\textit{Brac University}\\
+Dhaka, Bangladesh\\
+umma.faria.rahman1@g.bracu.ac.bd}
+\and
+
+}
+
+\maketitle
+
+\begin{abstract}
+Migraine is a complex neurological disorder that affects millions of people around the world. Even with its vast prevalence, many people suffer due to facing difficulties in diagnosis. This work explores the problem of classification of migraine subtypes on a pre-processed and clinically relevant dataset where six different machine learning methods are employed. Random Forest, Decision Tree, Logistic Regression, AdaBoost, Gradient Boosting, and XGBoost were used to assess the performance of classification. Among all models, XGBoost recorded the highest level of accuracy of 95\%\ while Gradient Boosting recorded the best macro F1-score, which is indicative of ample balance of classes. Results indicate that machine learning may be of great help for the diagnosis and subtype classification of migraines, which can be helpful for the early diagnosis and clinical decision-making.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+Migraine, classification, Random Forest, Xgboost, Logistic Regression, Decision Tree, Gradient Boosting, Adaboost.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Migraine is a severe neurological condition, which is defined by severe and frequent headaches associated with nausea, visual impairment (auras), light, and sound sensitivity. Affecting more than 1 billion people around the world, it is the third most common illness in the world \cite{romould2024deciphering}. This medical condition has no absolute cure, However it can be relieved to a great extent when diagnosed in early stages. Migraines have adverse effects on daily life due to loss of productivity, increased healthcare costs, and mental health problems such as anxiety and depression. Many untreated victims remain undiagnosed or misdiagnosed with delayed treatments resulting in further deterioration of conditions. The economic burden is huge as billions are lost each year in workplace productivity. Migraines are classified into seven sub categories such as Migraine without aura, Migraine with aura, Chronic migraine, Vestibular migraine, Hemiplegic migraine, Menstrual migraine and Retinal migraine. \vspace{1em} 
+
+Despite being such a common phenomenon, diagnosing the different migraine subtypes still remains a challenge due to overlapping symptoms and the subjective nature of patient-reported data. Traditional diagnostic methods depend heavily on clinical interviews and adherence to criteria such as the International Classification of Headache Disorders (ICHD), which can prove to be time-consuming and susceptible to inconsistency \cite{olesen2018headache}. Recent advancements in machine learning (ML) offer promising solutions for automating migraine classification by analyzing multidimensional datasets, including clinical symptoms and past observations. In this research we have used six machine learning models which are all suitable for the classification of migraine subtypes. Adopting a comparative analysis approach, the performance metrics of all models have been discussed with a view to helping in the accurate prediction of migraine subclass diagnosis. \vspace{1em} 
+ 
+
+\section{Literatire Reveiw}
+Latifoğlu and Bulucu\cite{latifouglu2024effect} differentiates migraine from tension-type headache (TTH) using machine learning, and analyzes its impact of demographic characteristics to support the development of the Clinical Decision Support System (CDSS). They have used a publicly available dataset of 173 patients (migraine and TTH) based on headache symptoms questionnaires (anamnesis) and demographic data. The information gain algorithm was used for feature selection in this process. Here, the classification was performed in stages, first with the symptom data and then with the addition of age, sex, and occupation.  Five different machine learning algorithms were implemented: NB (Naive Bayes), LibSVM, LWL, AdaBoost, and j48. The analysis found that with only symptom data, classification could be obtained, but the addition of gender and occupation resulted in a positive impact on the classification rate (2. 31\% ). However, age had a negative impact. Research has potential for the development of gender-specific or occupation-specific diagnosis systems in the future. Observed setbacks include the absence of a healthy control group and insufficient data sets for a strong system.\vspace{1em} 
+
+Garcia-Chimeno et al.\cite{garcia2017automatic} aimed at automating sporadic migraine, chronic migraine with medication overuse, and classification of control subjects based on DTI data and responses to the questionnaire. The data of 52 participants was analyzed by means of machine learning classifiers — SVM, Boosting, and Naive Bayes, on full and reduced feature sets. Feature selection methods (i.e., Gradient Tree Boosting, L1-based, Random Forest) found 7 key features out of 41, and it enhanced model performance —boosted Naive Bayes accuracy of 28\%\. Both SVM and Boosting gave more than 93\%\ accuracy. The clinical significance of the combination of imaging and questionnaire data is revealed by this study despite having the setback of a small sample size and poor availability of public data.\vspace{1em} 
+
+Kwon et al.\cite{kwon2020machine} used machine learning for the classification of major headache disorders, using real world information collected by questionnaire from 2,162 patients in a single headache clinic. Patients were split up into the training and the test cohort based on the visit year and stacked XGBoost on four layers was used to differentiate five headache categories. Where LASSO was used for feature selection, about the performance of the model comparisons were made with SVM, k-NN, and Random Forest. The stacked model obtained 81\%\ accuracy, with high results on migraine, but less successful for rarer subtypes. Some of these predictive features were the onset mode, sex, pain characteristics, autonomic symptoms, and attack timing. Although it can be promising, the current approach of the application is not ready to substitute the clinical diagnosis yet because of such limitations as the usage of only single-center data, the underrepresentation of the rare headache types, the exclusion of the secondary headaches.\vspace{1em} 
+
+Stubberud et al.\cite{stubberud2023forecasting} used machine learning to determine the feasibility of predicting migraine attacks using preictal data of mobile reports and wearable sensors. The research involved 18 participants, who kept a record of headache and physiological data (heart rate and temperature) on a daily basis for 4 weeks. Multiple machine learning models were tried and the Random Forest and Gradient Boosting obtained a mean AUC value of 0.68 and was able to predict presence of a headache about two-third of the time. Physiological metrics as well as self-reported symptoms were used in predictions. However, due to a small sample size and lack of distinction between a migraine and non-migraine attack, the model’s reliability and generalization were weakened. \vspace{1em} 
+
+Das et al.\cite{das2025machine} proposed an efficient feature-based machine learning approach in order to predict migraine and its contributing risk factors from a chronic patients dataset publicly available from kaggle. The dataset contained  demographic, behavioral, and symptomatic features. The feature set was reduced down to 17 from a total of 23 columns after conducting feature importance analysis. There were six algorithms that were tested, with Gradient Boosting recording highest accuracy ( 86.95\%\ ) with all the 23 features. Feature reduction to 17 enhanced performance in certain models (e.g., Decision Tree, KNN) whereas ensemble methods had the best performance with the full set of features.The study highlights the potential of ML for migraine prediction and the necessity of individualized approaches with comments on size of data sets and a requirement of more sophisticated approaches in further research.\vspace{1em} 
+
+Narayan and Khatoon \cite{narayan2023migraine} describe a fuzzy logic system for diagnosis of migraine. Unlike the case with binary classification systems, fuzzy logic can handle the unclear and subjective patient-reported symptoms and cast them onto a continuum of severity using membership functions. Mamdani fuzzy inference rules are used for drawing outputs in this model, wherein migraines are classified as mild, moderate or severe. Additional performance comparison with Multinomial Logistic Regression and Naïve Bayes classifiers displayed more accuracy for Naïve Bayes ( 93.5\%\ ). It is a helpful diagnostic adjunct in doctors’ hands and may be of assistance in early diagnosis when normal tests are impossible. Among the limitations of Its is dependence of Its performance on caliber and representativeness of the expert knowledge applied in determining the fuzzy sets and rules. The subjective input symptoms provided by the patients can predispose heterogeneity and the potential for bias. Although the proposed system promises such accuracy, further validation on larger and more diverse patient groups is needed to declare its robustness and generalization potential in a clinical environment. This depends on individual symptoms alone may also miss typical migraine presentations.
+
+
+
+\section{Material and Model}
+\subsection{Dataset Description and Preprocessing}
+
+
+
+
+
+The original dataset for this experiment comprises 400 medical records of users diagnosed with various pathologies associated with migraines. There are a total of 24 attributes present in this dataset including demographic information, physical symptoms as well as sensory and neurological responses. The dataset was preprocessed in several steps in order to prepare for machine learning classification. At first the target variable (Type) was extracted from the feature set. Label encoding was used to convert the categorical values into numeric values that can be utilized during the model input. In order to make the scales of features similar to each other, the StandardScaler was used to standardize the features, so the transformed features would have zero mean and unit variance. \vspace{1em} 
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{imbalanced data.png} % Replace with your filename
+  \caption{information of the imbalanced categories of Migraine type}
+  \label{fig: Accuracy and F1 score of machine learning models}
+\end{figure}
+
+
+
+\begin{table}[htbp]
+\caption{Migraine Types and Corresponding Encoded Classes}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Migraine Type} & \textbf{Encoded Class} \\
+\hline
+Basilar-type aura & 0 \\
+Familial hemiplegic migraine & 1 \\
+Migraine without aura & 2 \\
+Other & 3 \\
+Sporadic hemiplegic migraine & 4 \\
+Typical aura with migraine & 5 \\
+Typical aura without migraine & 6 \\
+\hline
+\end{tabular}
+
+\label{tab:migraine_classes}
+\end{center}
+\end{table}
+
+
+
+Initially an imbalanced state of target variable (Type) was present. To compensate for the class imbalance of the dataset, the training data has been morphed with SMOTE (Synthetic Minority Over-sampling Technique). SMOTE is a built-in method that identifies underrepresented classes and then develops synthetic samples in order to achieve balance where each class is represented equally. After SMOTE, the number of samples increased from 320 to 1,386 and 198 cases per class (Type). \vspace{1em} 
+
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{migraine.drawio.png} % Replace with your filename
+  \caption{flowchart of migraine subtype prediction using machine learning models}
+  \label{fig: flowchart of migraine subtype prediction using machine learning models}
+\end{figure}
+
+
+
+\subsection{Model Selection}
+According to the basic working principle, the most successful ones from various classifier groups were selected. As a result, Six different machine learning algorithms were implemented in this study. Random Forest belonging to ensemble (bagging) classifiers was used because of its robustness and the ability to work on high-dimensional data. XGBoost, Gradient Boosting and AdaBoost were selected from the ensemble (boosting) classifiers, because of its strong predictive power and ability to focus on complex samples. Decision Tree, which is a classifier tree, was incorporated due to its simplicity and interpret-ability. Logistic regression, which belongs to the linear classifier class, was chosen for its efficiency and sound performance for multiclass classification tasks. These models were selected with an aim at exploring a highly diverse set of classification methods and thorough assessment of model performance.
+
+\section{Results and Analysis}
+\subsection{Observations}
+Different types of machine learning models have been
+implemented to resampled dataset. We split the dataset in such
+a way that 80\%\ of the data is used for training and 20\%\ is for
+tests.The best model was chosen based on two performance metrics accuracy and F1 score.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{accuracy and f1.png} % Replace with your filename
+  \caption{accuracy and f1 score of all machine learning models}
+  \label{fig: Accuracy and F1 score of machine learning models}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Performance Comparison of Machine Learning Models}
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Model} & \textbf{Accuracy} & \textbf{Macro F1-Score} \\
+\hline
+XGBoost & 0.9500 & 0.85 \\
+Random Forest & 0.9375 & 0.82 \\
+Gradient Boosting & 0.9375 & 0.86 \\
+Decision Tree & 0.8875 & 0.75 \\
+Logistic Regression & 0.8625 & 0.81 \\
+AdaBoost & 0.8625 & 0.70 \\
+\hline
+\end{tabular}
+\label{tab:model_comparison}
+\end{center}
+\end{table}
+
+
+\subsubsection{\textbf{Xgboost}}
+The model showed high precision and recall for the majority of classes, as well as the perfect classification results for classes 2, 5, and 6. Minor incorrect classifications were found in classes 0, 3, and 4, but the model had amazing generalization and balance.\vspace{1em} 
+\subsubsection{\textbf{Gradient Boost}}
+Scored equally with XGBoost with slightly less recall for class 1 and class 4. However, it achieved high F1-scores and robust performance for the majority and minority classes classification.\vspace{1em} 
+\subsubsection{\textbf{Random Forest}}
+Delivered good results for the majority of classes but totally failed at detection of class 4 (recall = 0). It displayed perfect precision and recall for a few smaller classes (e.g., 1, 2, 3, 6) as an evidence of overfitting propensities towards well-represented samples.\vspace{1em} 
+
+\subsubsection{\textbf{Decision Tree}}
+Managed a balanced performance with excellent precision for larger classes such as 5 and 2, but incase of minority classes the model tended to perform poorly such as class 1 with a recall of 0.33. It is interpretable but has a moderate classification bias.\vspace{1em} 
+
+\subsubsection{\textbf{Logistic Regression}}
+In spite of being a  linear model, it did well with great recall for most classes, even in the minority class such as 1 and 4. But precision was much less for the same classes indicating false positives.\vspace{1em} 
+
+\subsubsection{\textbf{Adaboost}}
+Provided consistent performance accompanied with good classification on majority classes such as 5 and 6. It failed to recognize class 4 like Random Forest and misinterpreted a few samples of class 3 and 0.\vspace{1em} 
+
+
+
+
+
+\subsection{Discussion of Results}
+XGBoost showed the highest accuracy ( 95\%\ ) and outperformed  all models because of its efficient  optimization characteristics, such as L1 and L2 regularization, efficient tree pruning, parallelized training, and alternate methods of treating missing values. Such capabilities made it effective in learning the patterns from the resampled and previously imbalanced dataset. \vspace{1em}  
+
+Although XGBoost reported the best overall accuracy, Gradient Boosting led to a marginally better macro F1-score ( 86\%\ vs 85\%\ ) signalling better balance in performances across all classes. This is because the macro F1 computes the mean of F1-score for each class ignoring the class size, each class is given an equal importance i.e. macro F1 is not biased towards the majority or minority classes. Gradient Boosting might have worked better with the underrepresented classes because of its simpler setup and less punishing learning process, such as fewer estimators (50). On the other hand, XGBoost, which is powerful, easily can bias towards majority classes and overfit if class balance is not kept constructively in check with tweaking. This may increase the precision but decrease the recall or precision on the minority classes and this decreases its macro F1 performance. Consequently, Gradient Boosting performed better when it came to class wise fairness while achieving only a very small difference in overall accuracy.
+
+\section{Conclusion}
+This study addressed the use of several machine learning algorithms for the classification of migraine subtypes using the structured and balanced clinical dataset. Through comparative analysis, XGBoost ranked as the most accurate model with highest accuracy, while, Gradient Boosting had slightly better macro F1 performance thus showing its strength in class imbalance. 
+Overall, it shows the impact of machine learning models’ incorporation in migraine diagnosis in helping with the efficiency and consistency of diagnosis. However, more validation over larger and more diverse datasets is required for clinical deployment. Future work may also include further improvement of feature engineering, deep learning architectures, and real-time sources of data such as wearable devices.
+
+
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{reference}
+.
+
+\end{document}
